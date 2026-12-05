@@ -31,7 +31,7 @@
   --button-text:#433657;
 
   /* cards, tabs, and text on the pink */
-  --card-bg:#FFF9F9;
+  --card-bg:rgba(255,249,249,.8);  /* last number = opacity: 1 is solid, lower lets the gradient show through */
   --card-heading:#7D3647;
   --text:#433657;
   --muted:#555E4B;
@@ -39,9 +39,15 @@
   --line:#EBD3D9;
   --line-strong:rgba(125,54,71,.3);
 
+  /* accent: sage green, the pop color */
+  --accent:#4F6B52;
+  --accent-soft:#DDE8DA;
+  --accent-text:#2F4636;
+
   /* Read buttons in the guides card */
-  --read-bg:#7D3647;
-  --read-text:#FFF6F3;
+  --read-bg:#F2B35E;
+  --read-hover:#F7C47E;
+  --read-text:#433657;
 }
 /* ========================================================================= */
 
@@ -58,7 +64,8 @@ body{
 .bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%)}
 .in{max-width:560px;margin:0 auto;padding:0 20px}
 
-.hero{text-align:center;padding:48px 0 40px}
+.hero{text-align:center;padding:48px 0 26px}
+.notewrap{text-align:center;padding:0 20px 12px}
 .logo{display:block;margin:0 auto 18px;max-width:110px;height:auto}
 .title{
   font-family:'Lora',Georgia,serif;font-weight:500;color:var(--title);
@@ -69,11 +76,21 @@ body{
   transition:opacity .16s ease;
 }
 .tag.dim{opacity:0}
+.note{
+  display:inline-flex;align-items:center;gap:8px;margin:0;
+  font-size:.78rem;line-height:1.5;color:var(--text);transition:opacity .16s ease;
+}
+.note::before,.note::after{content:"";flex:none;width:14px;height:2px;border-radius:2px;background:var(--accent)}
+.note.dim{opacity:0}
+.note .cyc{display:grid}
+.note .cyc span{grid-area:1/1;opacity:0;animation:cyc 7.5s infinite}
+.note .cyc span:nth-child(2){animation-delay:2.5s}
+.note .cyc span:nth-child(3){animation-delay:5s}
 
 /* the box: slim before a language is chosen, bigger after */
 .band{
   background:linear-gradient(90deg,var(--band-left),var(--band-right));color:var(--band-heading);text-align:center;
-  box-shadow:0 18px 30px -14px rgba(60,30,60,.4);
+  box-shadow:0 18px 30px -14px rgba(60,30,60,.4);border-bottom:5px solid var(--accent);
   transition:height .55s cubic-bezier(.2,.7,.2,1);
 }
 .band.slim{padding:14px 0 16px}
@@ -110,7 +127,7 @@ body{
   padding:14px 2px 12px;margin-bottom:-1px;text-decoration:none;font-weight:500;color:var(--text);
   border-bottom:3px solid transparent;
 }
-.tab.on{color:var(--title);font-weight:600;border-bottom-color:var(--title)}
+.tab.on{color:var(--title);font-weight:600;border-bottom-color:var(--accent)}
 
 /* page content */
 #content{transition:opacity .16s ease}
@@ -120,14 +137,16 @@ h2{font-size:1.15rem;font-weight:600;margin:0 0 12px}
 .card h2{color:var(--card-heading)}
 p{margin:0 0 12px}
 a{color:var(--link)}
-.card{background:var(--card-bg);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 2px 12px rgba(60,30,60,.12)}
+.card{background:var(--card-bg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:4px solid var(--accent);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 2px 12px rgba(60,30,60,.12)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.row span:first-child{flex:1}
+.row .t{flex:1}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.go:hover{background:var(--read-hover)}
 .go{text-decoration:none;background:var(--read-bg);color:var(--read-text);font-weight:600;padding:8px 18px;border-radius:999px;white-space:nowrap}
-.soon{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.soon{background:var(--accent-soft);color:var(--accent-text);font-size:.85rem;font-weight:500;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .warn{
-  margin:8px 0 0;padding:14px 0 0;border-top:1px solid var(--line-strong);
+  margin:8px 0 0;padding:14px 0 0;border-top:2px solid var(--accent);
   font-size:.88rem;line-height:1.6;color:var(--text);
 }
 #warnwrap{padding-bottom:48px}
@@ -142,8 +161,10 @@ a{color:var(--link)}
   animation-delay:calc(var(--i,0) * 90ms + 140ms);
 }
 @media (prefers-reduced-motion:reduce){
-  .band,#bandIn,.tabs,#content,.tag{transition:none}
+  .band,#bandIn,.tabs,#content,.tag,.note{transition:none}
   #bandIn.enter>*,.tabs.enter .tabrow,#content.enter .card,#content.enter .warn{animation:none}
+  .note .cyc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+  .note .cyc span{grid-area:auto;opacity:1;animation:none}
   .cycle{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
   .cycle span{grid-area:auto;opacity:1;animation:none}
 }
@@ -156,6 +177,7 @@ a{color:var(--link)}
   <h1 class="title">The Mouth &amp; Medicine Project</h1>
   <p class="tag" id="tag" lang="en">The mouth is part of the body</p>
 </div></header>
+<div class="notewrap"><p class="note" id="note"></p></div>
 
 <section class="band slim" id="band"><div class="in" id="bandIn"></div></section>
 <nav class="tabs in" id="tabs" hidden></nav>
@@ -188,7 +210,7 @@ const C = {
     contactH: 'Contact', email: '[your email]',
     discH: 'Disclaimer',
     disc: 'This is general education only, not medical or dental advice, and it doesn’t create a clinician-patient relationship. Please see a licensed dentist or doctor about your own situation, and get urgent care for severe pain, swelling, bleeding, or trouble breathing or swallowing. This is an independent personal project, not affiliated with or endorsed by my employer or any institution.',
-    warn: 'Warning: educational information only, not medical advice. Please see a licensed dentist or doctor about your own situation.'
+    note: 'For education only, not medical or dental advice.'
   },
   hi: {
     headline: 'अपनी भाषा में मुँह और दाँतों की सेहत समझें',
@@ -202,7 +224,7 @@ const C = {
     contactH: 'संपर्क', email: '[आपका ईमेल]',
     discH: 'अस्वीकरण',
     disc: 'यह केवल सामान्य जानकारी और शिक्षा के लिए है, चिकित्सा या दंत चिकित्सा सलाह नहीं। इससे चिकित्सक और मरीज़ का संबंध नहीं बनता। अपनी स्थिति के लिए लाइसेंस प्राप्त दंत चिकित्सक या डॉक्टर से मिलें। तेज़ दर्द, सूजन, खून बहना, या साँस लेने या निगलने में तकलीफ़ हो तो तुरंत चिकित्सा सहायता लें। यह एक स्वतंत्र निजी परियोजना है, मेरे नियोक्ता या किसी संस्था से इसका संबंध नहीं।',
-    warn: 'चेतावनी: यह केवल शैक्षिक जानकारी है, चिकित्सा सलाह नहीं। अपनी स्थिति के लिए किसी लाइसेंस प्राप्त दंत चिकित्सक या डॉक्टर से मिलें।'
+    note: 'केवल शिक्षा के लिए, चिकित्सा या दंत चिकित्सा सलाह नहीं।'
   },
   mr: {
     headline: 'तुमच्या भाषेत तोंड आणि दातांचे आरोग्य समजून घ्या',
@@ -216,7 +238,7 @@ const C = {
     contactH: 'संपर्क', email: '[तुमचा ईमेल]',
     discH: 'सूचना',
     disc: 'हे केवळ सर्वसाधारण माहिती आणि शिक्षणासाठी आहे, वैद्यकीय किंवा दंतवैद्यकीय सल्ला नाही. यामुळे डॉक्टर आणि रुग्ण असे नाते निर्माण होत नाही. आपल्या परिस्थितीबद्दल परवानाधारक दंतवैद्य किंवा डॉक्टरांशी बोला. तीव्र वेदना, सूज, रक्तस्राव, किंवा श्वास घेण्यास किंवा गिळण्यास त्रास असल्यास त्वरित वैद्यकीय मदत घ्या. हा एक स्वतंत्र वैयक्तिक प्रकल्प आहे; माझे नियोक्ते किंवा कोणतीही संस्था यांच्याशी त्याचा संबंध नाही.',
-    warn: 'इशारा: ही केवळ शैक्षणिक माहिती आहे, वैद्यकीय सल्ला नाही. आपल्या परिस्थितीबद्दल परवानाधारक दंतवैद्य किंवा डॉक्टरांशी बोला.'
+    note: 'केवळ शिक्षणासाठी, वैद्यकीय किंवा दंतवैद्यकीय सल्ला नाही.'
   }
 };
 
@@ -228,7 +250,7 @@ const TAG = {
 
 const $ = function (id) { return document.getElementById(id); };
 const band = $('band'), bandIn = $('bandIn'), tabs = $('tabs'),
-      content = $('content'), pageEl = $('page'), warnWrap = $('warnwrap'), tagEl = $('tag');
+      content = $('content'), pageEl = $('page'), warnWrap = $('warnwrap'), tagEl = $('tag'), noteEl = $('note');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state = null, timer = null, morphTimer = null;
 
@@ -271,7 +293,7 @@ function pageHTML(key, t, pg) {
     const action = links[i]
       ? '<a class="go" href="' + links[i] + '" target="_blank" rel="noopener">' + t.open + '</a>'
       : '<span class="soon">' + t.soon + '</span>';
-    return '<div class="row"><span>' + title + '</span>' + action + '</div>';
+    return '<div class="row"><span class="num">' + (i + 1) + '</span><span class="t">' + title + '</span>' + action + '</div>';
   }).join('');
   return '<section class="card" style="--i:0"><h2>' + t.guidesH + '</h2>' + rows + '</section>';
 }
@@ -307,6 +329,10 @@ function paint(s, full, instant) {
   tagEl.textContent = TAG[lang];
   tagEl.setAttribute('lang', lang);
   tagEl.classList.remove('dim');
+  noteEl.innerHTML = s.key
+    ? '<span lang="' + lang + '">' + C[lang].note + '</span>'
+    : '<span class="cyc"><span lang="en">' + C.en.note + '</span><span lang="hi">' + C.hi.note + '</span><span lang="mr">' + C.mr.note + '</span></span>';
+  noteEl.classList.remove('dim');
 
   if (full) {
     morph(s.key ? 'big' : 'slim', function () {
@@ -317,8 +343,7 @@ function paint(s, full, instant) {
     tabs.hidden = false;
     tabs.innerHTML = tabsHTML(s.key, t, s.pg);
     pageEl.innerHTML = pageHTML(s.key, t, s.pg);
-    warnWrap.hidden = false;
-    warnWrap.innerHTML = '<p class="warn" style="--i:3">' + t.warn + '</p>';
+    warnWrap.hidden = true; warnWrap.innerHTML = '';
   } else {
     tabs.hidden = true; tabs.innerHTML = '';
     pageEl.innerHTML = '';
@@ -338,7 +363,7 @@ function render() {
   if (!prev || reduce) { paint(next, true, true); return; }
   const full = prev.key !== next.key;
   content.classList.add('leaving');
-  if (full) { bandIn.classList.add('leaving'); tabs.classList.add('leaving'); tagEl.classList.add('dim'); }
+  if (full) { bandIn.classList.add('leaving'); tabs.classList.add('leaving'); tagEl.classList.add('dim'); noteEl.classList.add('dim'); }
   timer = setTimeout(function () {
     paint(next, full, false);
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
