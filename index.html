@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mouth &amp; Medicine Project</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦷%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pk1:#DF9AB0;--pk2:#E8B8C6;--pk3:#F4DCDF;--pk4:#FBEFEF;
+  --title:#7A2D48;--tag:#3E4737;
+  --pa:#8E445B;--pb:#45385B;--bi:#FBE5E0;--bs:#F4D9DD;
+  --sage:#B3BFAD;--rose:#CF8E92;--lav:#A798E0;--pill-ink:#1E1B1F;
+  --card:#FFF9F9;--ink:#3A2430;--ink2:#5E4452;--ink3:#7A6270;--link:#8F3F5A;--line:#EBD3D8;
+  box-sizing:border-box;color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{background-color:#FAECEE;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;min-height:100vh;
+  font-family:'Noto Sans','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink);line-height:1.7;
+  background:linear-gradient(180deg,#DC93AB 0%,#E4A9BB 22%,#EDC3CD 48%,#F5DADE 74%,#FAECEE 100%) no-repeat;
+}
+.in{max-width:560px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:48px 0 40px}
+.logo{display:block;margin:0 auto 18px;max-width:110px;height:auto}
+.title{
+  font-family:'Lora',Georgia,serif;font-weight:500;color:var(--title);
+  font-size:clamp(1.55rem,6.2vw,2.4rem);line-height:1.3;letter-spacing:.06em;margin:0 0 12px;
+}
+.tag{font-family:'Lora','Noto Serif Devanagari',Georgia,serif;font-size:1.1rem;color:var(--tag);margin:0}
+.band{
+  background:linear-gradient(90deg,var(--pa),var(--pb));color:var(--bi);text-align:center;
+  padding:30px 0 34px;box-shadow:0 18px 30px -14px rgba(60,30,60,.4);
+}
+.band h2{font-size:1.5rem;font-weight:600;line-height:1.35;margin:0 0 10px;color:var(--bi)}
+.band p{color:var(--bs);margin:0 0 20px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pill{
+  display:inline-block;text-decoration:none;color:var(--pill-ink);font-weight:600;font-size:1.05rem;
+  padding:14px 26px;min-width:120px;border-radius:999px;text-align:center;
+}
+.pill:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.sage{background:var(--sage)}.rose{background:var(--rose)}.lav{background:var(--lav)}
+main.in{padding-top:30px;padding-bottom:56px}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 12px}
+p{margin:0 0 12px}
+a{color:var(--link)}
+.card{background:var(--card);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 2px 12px rgba(60,30,60,.12)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row span:first-child{flex:1}
+.go{text-decoration:none;background:var(--sage);color:var(--pill-ink);font-weight:600;padding:8px 18px;border-radius:999px;white-space:nowrap}
+.soon{color:var(--ink3);font-size:.9rem;white-space:nowrap}
+.disc{font-size:.85rem;color:var(--ink3);margin:8px 4px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><div class="in"><p>Please turn on JavaScript to view this page.</p></div></noscript>
+
+<script>
+/* 1. PASTE YOUR GOOGLE DRIVE LINKS between the quotes when each guide is ready.
+      Order: guide 1, guide 2, guide 3. Leave "" to show "Coming soon". */
+const LINKS = {
+  en: ["", "", ""],
+  hi: ["", "", ""],
+  mr: ["", "", ""]
+};
+
+/* 2. ALL PAGE TEXT lives here. Edit the words inside the quotes. */
+const C = {
+  en: {
+    headline: 'Understand your oral health in your language',
+    sub: 'Clear, plain-language guides on how dental care connects with the rest of your health.',
+    guidesH: 'Guides',
+    guides: ['Tobacco, areca nut, and mouth cancer', 'Gum health and diabetes', 'Dental care before cancer treatment'],
+    open: 'Read', soon: 'Coming soon', change: 'Change language',
+    aboutH: 'About',
+    about: 'I’m [Name], a [credentials] based in [city]. My research has focused on dental care in cancer patients. I write these guides in my own time, in my native languages, to help patients and families see the mouth as part of the whole body.',
+    contactH: 'Contact', email: '[your email]',
+    discH: 'Disclaimer',
+    disc: 'This is general education only, not medical or dental advice, and it doesn’t create a clinician-patient relationship. Please see a licensed dentist or doctor about your own situation, and get urgent care for severe pain, swelling, bleeding, or trouble breathing or swallowing. This is an independent personal project, not affiliated with or endorsed by my employer or any institution.'
+  },
+  hi: {
+    headline: 'अपनी भाषा में मुँह और दाँतों की सेहत समझें',
+    sub: 'दाँतों की देखभाल आपकी बाकी सेहत से कैसे जुड़ी है, इसकी सरल और साफ़ जानकारी।',
+    guidesH: 'गाइड',
+    guides: ['तंबाकू, सुपारी और मुँह का कैंसर', 'मसूड़ों की सेहत और डायबिटीज़', 'कैंसर के इलाज से पहले दाँतों की देखभाल'],
+    open: 'पढ़ें', soon: 'जल्द आ रहा है', change: 'भाषा बदलें',
+    aboutH: 'परिचय',
+    about: 'मैं [नाम] हूँ, [योग्यता], [शहर] में। मेरा शोध कैंसर के मरीज़ों की दंत देखभाल पर रहा है। मैं ये गाइड अपने खाली समय में, अपनी मातृभाषाओं में लिखता/लिखती हूँ, ताकि मरीज़ और उनके परिवार मुँह को पूरे शरीर का हिस्सा समझ सकें।',
+    contactH: 'संपर्क', email: '[आपका ईमेल]',
+    discH: 'अस्वीकरण',
+    disc: 'यह केवल सामान्य जानकारी और शिक्षा के लिए है, चिकित्सा या दंत चिकित्सा सलाह नहीं। इससे चिकित्सक और मरीज़ का संबंध नहीं बनता। अपनी स्थिति के लिए लाइसेंस प्राप्त दंत चिकित्सक या डॉक्टर से मिलें। तेज़ दर्द, सूजन, खून बहना, या साँस लेने या निगलने में तकलीफ़ हो तो तुरंत चिकित्सा सहायता लें। यह एक स्वतंत्र निजी परियोजना है, मेरे नियोक्ता या किसी संस्था से इसका संबंध नहीं।'
+  },
+  mr: {
+    headline: 'तुमच्या भाषेत तोंड आणि दातांचे आरोग्य समजून घ्या',
+    sub: 'दातांची काळजी तुमच्या उर्वरित आरोग्याशी कशी जोडलेली आहे, याची सोपी आणि स्पष्ट माहिती.',
+    guidesH: 'मार्गदर्शिका',
+    guides: ['तंबाखू, सुपारी आणि तोंडाचा कर्करोग', 'हिरड्यांचे आरोग्य आणि मधुमेह', 'कर्करोगाच्या उपचारांपूर्वी दातांची काळजी'],
+    open: 'वाचा', soon: 'लवकरच येत आहे', change: 'भाषा बदला',
+    aboutH: 'माझ्याबद्दल',
+    about: 'मी [नाव] आहे, [पात्रता], [शहर] येथे. माझे संशोधन कर्करोगाच्या रुग्णांच्या दंत काळजीवर राहिले आहे. मी ही मार्गदर्शिका मोकळ्या वेळेत, माझ्या मातृभाषांमध्ये लिहितो/लिहिते, जेणेकरून रुग्ण आणि त्यांचे कुटुंब तोंडाला संपूर्ण शरीराचा भाग समजू शकतील.',
+    contactH: 'संपर्क', email: '[तुमचा ईमेल]',
+    discH: 'सूचना',
+    disc: 'हे केवळ सर्वसाधारण माहिती आणि शिक्षणासाठी आहे, वैद्यकीय किंवा दंतवैद्यकीय सल्ला नाही. यामुळे डॉक्टर आणि रुग्ण असे नाते निर्माण होत नाही. आपल्या परिस्थितीबद्दल परवानाधारक दंतवैद्य किंवा डॉक्टरांशी बोला. तीव्र वेदना, सूज, रक्तस्राव, किंवा श्वास घेण्यास किंवा गिळण्यास त्रास असल्यास त्वरित वैद्यकीय मदत घ्या. हा एक स्वतंत्र वैयक्तिक प्रकल्प आहे; माझे नियोक्ते किंवा कोणतीही संस्था यांच्याशी त्याचा संबंध नाही.'
+  }
+};
+
+const TAG = {
+  en: 'The mouth is part of the body',
+  hi: 'मुँह भी शरीर का हिस्सा है',
+  mr: 'तोंड हा शरीराचाच भाग आहे'
+};
+
+/* 3. YOUR LOGO: save your drawing as logo.png (or change the name below) in the same folder as this file. */
+const LOGO = '<img class="logo" src="logo.png" alt="" onerror="this.remove()">';
+
+function hero(key) {
+  return '<header class="hero"><div class="in">' + LOGO +
+    '<h1 class="title">The Mouth &amp; Medicine Project</h1>' +
+    '<p class="tag" lang="' + key + '">' + TAG[key] + '</p></div></header>';
+}
+
+function render() {
+  const key = location.hash.slice(1);
+  const app = document.getElementById('app');
+  const t = C[key];
+  if (!t) {
+    document.documentElement.lang = 'en';
+    app.innerHTML = hero('en') +
+      '<section class="band"><div class="in"><h2>Choose your language</h2><p>भाषा चुनें · भाषा निवडा</p>' +
+      '<div class="pills"><a class="pill sage" href="#en" lang="en">English</a>' +
+      '<a class="pill rose" href="#hi" lang="hi">हिंदी</a>' +
+      '<a class="pill lav" href="#mr" lang="mr">मराठी</a></div></div></section>';
+    document.title = 'The Mouth & Medicine Project';
+    window.scrollTo(0, 0);
+    return;
+  }
+  document.documentElement.lang = key;
+  const links = LINKS[key] || [];
+  const rows = t.guides.map(function (title, i) {
+    const action = links[i]
+      ? '<a class="go" href="' + links[i] + '" target="_blank" rel="noopener">' + t.open + '</a>'
+      : '<span class="soon">' + t.soon + '</span>';
+    return '<div class="row"><span>' + title + '</span>' + action + '</div>';
+  }).join('');
+  app.innerHTML = hero(key) +
+    '<section class="band"><div class="in"><h2>' + t.headline + '</h2><p>' + t.sub + '</p>' +
+    '<div class="pills"><a class="pill sage" href="#">' + t.change + '</a></div></div></section>' +
+    '<main class="in">' +
+    '<section class="card"><h2>' + t.guidesH + '</h2>' + rows + '</section>' +
+    '<section class="card"><h2>' + t.aboutH + '</h2><p>' + t.about + '</p></section>' +
+    '<section class="card"><h2>' + t.contactH + '</h2><p>' + t.email + '</p></section>' +
+    '<p class="disc"><strong>' + t.discH + '.</strong> ' + t.disc + '</p></main>';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
