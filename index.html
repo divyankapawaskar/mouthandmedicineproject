@@ -185,6 +185,10 @@ a{color:var(--link)}
 }
 @media(min-width:760px){.title{white-space:nowrap}}
 .closing{font-weight:600}
+.srch{font-size:1rem;margin:14px 0 8px;color:var(--card-heading)}
+.srcl{margin:0 0 6px;padding-left:1.2em}
+.srcl li{margin:0 0 9px;line-height:1.5;overflow-wrap:anywhere}
+.srcnote{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -213,20 +217,57 @@ a{color:var(--link)}
       audio = your recording for the Listen button, e.g. "guides/en/diabetes.mp3"
       embed = optional: a Canva "view?embed" link, used only if there is no img
       Leave "" for anything you do not have yet. A guide with no img, embed or pdf shows "Coming soon". */
+const SOURCES = {
+  "diabetes": {
+    "patients": [
+      {
+        "t": "CDC: Oral Health and Diabetes",
+        "u": "https://www.cdc.gov/diabetes/diabetes-complications/diabetes-and-oral-health.html"
+      },
+      {
+        "t": "NIDCR: Diabetes: Dental Tips (PDF)",
+        "u": "https://www.nidcr.nih.gov/sites/default/files/2025-04/Diabetes-Dental-Tips.pdf"
+      },
+      {
+        "t": "American Diabetes Association: Oral Health and Diabetes",
+        "u": "https://diabetes.org/health-wellness/keeping-your-mouth-healthy"
+      },
+      {
+        "t": "Harvard School of Dental Medicine: Understanding the connection between gum disease and diabetes",
+        "u": "https://www.hsdm.harvard.edu/news/2025/10/understanding-connection-between-gum-disease-and-diabetes"
+      }
+    ],
+    "clinicians": [
+      {
+        "t": "Taylor GW, Borgnakke WS. Periodontal disease: associations with diabetes, glycemic control and complications. Oral Diseases. 2008;14(3):191-203.",
+        "u": "https://doi.org/10.1111/j.1601-0825.2008.01442.x"
+      },
+      {
+        "t": "Mauri-Obradors E, Estrugo-Devesa A, Jané-Salas E, Viñas M, López-López J. Oral manifestations of diabetes mellitus. A systematic review. Med Oral Patol Oral Cir Bucal. 2017;22(5):e586-e594.",
+        "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5694181/"
+      },
+      {
+        "t": "Simpson TC, Clarkson JE, Worthington HV, et al. Cochrane review summary: Does treatment for gum disease help people with diabetes control blood sugar levels? Cochrane Database Syst Rev. 2022.",
+        "u": "https://www.cochrane.org/evidence/CD004714_does-treatment-gum-disease-help-people-diabetes-control-blood-sugar-levels"
+      }
+    ]
+  }
+};
+
 const GUIDES = {
   en: [
     { img: "", pdf: "", audio: "", embed: "" },
-    { img: "guides/en/diabetes.png", pdf: "guides/en/diabetes.pdf", audio: "guides/en/diabetes.m4a", embed: "" },
+    { img: "guides/en/diabetes.png", pdf: "guides/en/diabetes.pdf", audio: "guides/en/diabetes.m4a", embed: "", src: "diabetes" },
     { img: "", pdf: "", audio: "", embed: "" }
   ],
   hi: [
     { img: "", pdf: "", audio: "", embed: "" },
-    { img: "guides/hi/diabetes.png", pdf: "guides/hi/diabetes.pdf", audio: "guides/hi/diabetes.m4a", embed: "" },
+    { img: "guides/hi/diabetes.png", pdf: "guides/hi/diabetes.pdf", audio: "guides/hi/diabetes.m4a", embed: "", src: "diabetes" },
     { img: "", pdf: "", audio: "", embed: "" }
   ],
   mr: [
     { img: "", pdf: "", audio: "", embed: "" },
-    { img: "guides/mr/diabetes.png", pdf: "guides/mr/diabetes.pdf", audio: "guides/mr/diabetes.m4a", embed: "" },
+    { img: "guides/mr/diabetes.png", pdf: "guides/mr/diabetes.pdf", audio: "guides/mr/diabetes.m4a", embed: "", src: "diabetes" },
     { img: "", pdf: "", audio: "", embed: "" }
   ]
 };
@@ -240,7 +281,7 @@ const C = {
     guidesH: 'Guides',
     guides: ['Tobacco, areca nut, and mouth cancer', 'Gum health and diabetes', 'Dental care before cancer treatment'],
     open: 'Read', soon: 'Coming soon', change: 'Change language',
-    back: '← All guides', listen: 'Listen', download: 'Download',
+    back: '← All guides', listen: 'Listen', download: 'Download', srcH: 'Sources and more information', srcPat: 'For patients and families', srcClin: 'For clinicians', srcNote: 'The sources are in English.',
     projH: "About the Mouth &amp; Medicine Project",
     proj: [
       "The Mouth &amp; Medicine Project is an independent educational initiative dedicated to raising awareness about the important connection between oral health and overall health.",
@@ -271,7 +312,7 @@ const C = {
     guidesH: 'गाइड',
     guides: ['तंबाकू, सुपारी और मुँह का कैंसर', 'मसूड़ों की सेहत और डायबिटीज़', 'कैंसर के इलाज से पहले दाँतों की देखभाल'],
     open: 'पढ़ें', soon: 'जल्द आ रहा है', change: 'भाषा बदलें',
-    back: '← सभी गाइड', listen: 'सुनें', download: 'डाउनलोड करें',
+    back: '← सभी गाइड', listen: 'सुनें', download: 'डाउनलोड करें', srcH: 'संदर्भ और अधिक जानकारी', srcPat: 'मरीज़ों और परिवारों के लिए', srcClin: 'चिकित्सकों के लिए', srcNote: 'संदर्भ अंग्रेज़ी में हैं।',
     projH: "‘माउथ एंड मेडिसिन प्रोजेक्ट’ (Mouth &amp; Medicine Project) के बारे में",
     proj: [
       "‘माउथ एंड मेडिसिन प्रोजेक्ट’ एक स्वतंत्र शैक्षिक पहल है, जिसका उद्देश्य ओरल हेल्थ (मुंह के स्वास्थ्य) और संपूर्ण स्वास्थ्य के बीच के महत्वपूर्ण संबंध के बारे में जागरूकता बढ़ाना है।",
@@ -303,7 +344,7 @@ const C = {
     guidesH: 'मार्गदर्शिका',
     guides: ['तंबाखू, सुपारी आणि तोंडाचा कर्करोग', 'हिरड्यांचे आरोग्य आणि मधुमेह', 'कर्करोगाच्या उपचारांपूर्वी दातांची काळजी'],
     open: 'वाचा', soon: 'लवकरच येत आहे', change: 'भाषा बदला',
-    back: '← सर्व मार्गदर्शिका', listen: 'ऐका', download: 'डाउनलोड करा',
+    back: '← सर्व मार्गदर्शिका', listen: 'ऐका', download: 'डाउनलोड करा', srcH: 'संदर्भ आणि अधिक माहिती', srcPat: 'रुग्ण आणि कुटुंबीयांसाठी', srcClin: 'डॉक्टरांसाठी', srcNote: 'संदर्भ इंग्रजीमध्ये आहेत.',
     projH: "‘माउथ अँड मेडिसिन प्रोजेक्ट’ (Mouth &amp; Medicine Project) बद्दल",
     proj: [
       "‘माउथ अँड मेडिसिन प्रोजेक्ट’ हा एक स्वतंत्र शैक्षणिक उपक्रम आहे, जो तोंडाचे आरोग्य आणि संपूर्ण आरोग्य यांच्यातील महत्त्वाच्या संबंधांविषयी जागरूकता निर्माण करण्यासाठी समर्पित आहे.",
@@ -373,6 +414,16 @@ function tabsHTML(key, t, pg) {
     '<a class="tab' + (pg === 'about' ? ' on' : '') + '" href="#' + key + '/about"' + (pg === 'about' ? ' aria-current="page"' : '') + '>' + t.tabAbout + '</a></div>';
 }
 
+function sourcesHTML(g, t) {
+  const S = g.src && SOURCES[g.src];
+  if (!S) return '';
+  const li = function (x) { return '<li><a href="' + x.u + '" target="_blank" rel="noopener">' + x.t + '</a></li>'; };
+  return '<section class="card" style="--i:1"><h2>' + t.srcH + '</h2>' +
+    '<h3 class="srch">' + t.srcPat + '</h3><ul class="srcl">' + S.patients.map(li).join('') + '</ul>' +
+    '<h3 class="srch">' + t.srcClin + '</h3><ul class="srcl">' + S.clinicians.map(li).join('') + '</ul>' +
+    '<p class="srcnote">' + t.srcNote + '</p></section>';
+}
+
 function pageHTML(key, t, pg) {
   if (pg === 'about') {
     const mail = '<a href="mailto:' + t.email + '">' + t.email + '</a>';
@@ -397,7 +448,7 @@ function pageHTML(key, t, pg) {
       '<h2>' + title + '</h2>' +
       (acts ? '<div class="actions">' + acts + '</div>' : '') +
       (g.audio ? '<audio id="player" controls preload="none" src="' + g.audio + '" hidden></audio>' : '') +
-      viewer + '</section>';
+      viewer + '</section>' + sourcesHTML(g, t);
   }
   const rows = t.guides.map(function (title, i) {
     const g = list[i] || {};
