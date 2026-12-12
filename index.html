@@ -280,7 +280,7 @@ const C = {
     sub: 'Clear, plain-language guides on how dental care connects with the rest of your health.',
     tabGuides: 'Guides', tabAbout: 'About',
     guidesH: 'Guides',
-    guides: ['Tobacco, areca nut, and mouth cancer', 'Gum health and diabetes', 'Dental care before cancer treatment'],
+    guides: ['There Is No Safe Level of Tobacco Use', 'Diabetes Can Hurt Your Gums', 'Your Oral Health and Your Heart Are Linked'],
     open: 'Read', soon: 'Coming soon', change: 'Change language',
     back: '← All guides', listen: 'Listen', download: 'Download', srcH: 'Sources and more information', srcPat: 'For patients and families', srcClin: 'For clinicians', srcNote: 'The sources are in English.',
     projH: "About the Mouth &amp; Medicine Project",
@@ -311,7 +311,7 @@ const C = {
     sub: 'दाँतों की देखभाल आपकी बाकी सेहत से कैसे जुड़ी है, इसकी सरल और साफ़ जानकारी।',
     tabGuides: 'गाइड', tabAbout: 'परिचय',
     guidesH: 'गाइड',
-    guides: ['तंबाकू, सुपारी और मुँह का कैंसर', 'मसूड़ों की सेहत और डायबिटीज़', 'कैंसर के इलाज से पहले दाँतों की देखभाल'],
+    guides: ['तंबाकू का कोई भी सेवन सुरक्षित नहीं है', 'मसूड़ों की सेहत और डायबिटीज़', 'आपके मुँह की सेहत और दिल की सेहत आपस में जुड़ी हैं'],
     open: 'पढ़ें', soon: 'जल्द आ रहा है', change: 'भाषा बदलें',
     back: '← सभी गाइड', listen: 'सुनें', download: 'डाउनलोड करें', srcH: 'संदर्भ और अधिक जानकारी', srcPat: 'मरीज़ों और परिवारों के लिए', srcClin: 'चिकित्सकों के लिए', srcNote: 'संदर्भ अंग्रेज़ी में हैं।',
     projH: "‘माउथ एंड मेडिसिन प्रोजेक्ट’ (Mouth &amp; Medicine Project) के बारे में",
@@ -343,7 +343,7 @@ const C = {
     sub: 'दातांची काळजी तुमच्या उर्वरित आरोग्याशी कशी जोडलेली आहे, याची सोपी आणि स्पष्ट माहिती.',
     tabGuides: 'मार्गदर्शिका', tabAbout: 'माझ्याबद्दल',
     guidesH: 'मार्गदर्शिका',
-    guides: ['तंबाखू, सुपारी आणि तोंडाचा कर्करोग', 'हिरड्यांचे आरोग्य आणि मधुमेह', 'कर्करोगाच्या उपचारांपूर्वी दातांची काळजी'],
+    guides: ['तंबाखूचे कोणतेही सेवन सुरक्षित नाही', 'हिरड्यांचे आरोग्य आणि मधुमेह', 'तोंडाचे आरोग्य आणि हृदयाचे आरोग्य एकमेकांशी जोडलेले आहेत'],
     open: 'वाचा', soon: 'लवकरच येत आहे', change: 'भाषा बदला',
     back: '← सर्व मार्गदर्शिका', listen: 'ऐका', download: 'डाउनलोड करा', srcH: 'संदर्भ आणि अधिक माहिती', srcPat: 'रुग्ण आणि कुटुंबीयांसाठी', srcClin: 'डॉक्टरांसाठी', srcNote: 'संदर्भ इंग्रजीमध्ये आहेत.',
     projH: "‘माउथ अँड मेडिसिन प्रोजेक्ट’ (Mouth &amp; Medicine Project) बद्दल",
@@ -462,12 +462,43 @@ function pageHTML(key, t, pg) {
   return '<section class="card" style="--i:0"><h2>' + t.guidesH + '</h2>' + rows + '</section>';
 }
 
+/* privacy-friendly visit counting (GoatCounter): page views and Listen/Download clicks */
+const gcQueue = [];
+function gcFlush() {
+  try {
+    if (!window.goatcounter || !window.goatcounter.count) return;
+    while (gcQueue.length) window.goatcounter.count(gcQueue.shift());
+  } catch (e) { gcQueue.length = 0; }
+}
+function gcSend(hit) {
+  gcQueue.push(hit);
+  gcFlush();
+}
+function trackView(s) {
+  const path = '/' + (s.key ? s.key + (s.pg === 'guides' ? '' : '/' + s.pg) : '');
+  gcSend({ path: path, title: path });
+}
+function trackClick(name) {
+  gcSend({ path: name, title: name, event: true });
+}
+window.addEventListener('load', function () {
+  let n = 0;
+  const iv = setInterval(function () {
+    gcFlush();
+    if (++n > 12 || (window.goatcounter && window.goatcounter.count)) clearInterval(iv);
+  }, 500);
+});
+
 /* Listen button: shows the audio player and starts playing */
-function wireAudio() {
+function wireAudio(s) {
   const btn = document.getElementById('listenBtn'), pl = document.getElementById('player');
+  const dl = document.querySelector('.actions a.act');
+  const id = s.key + '-' + s.pg;
+  if (dl) dl.addEventListener('click', function () { trackClick('download-' + id); });
   if (!btn || !pl) return;
   btn.addEventListener('click', function () {
     pl.hidden = false;
+    trackClick('listen-' + id);
     const p = pl.play();
     if (p && p.catch) p.catch(function () {});
   });
@@ -518,7 +549,7 @@ function paint(s, full, instant) {
     tabs.hidden = false;
     tabs.innerHTML = tabsHTML(s.key, t, s.pg);
     pageEl.innerHTML = pageHTML(s.key, t, s.pg);
-    wireAudio();
+    wireAudio(s);
     warnWrap.hidden = true; warnWrap.innerHTML = '';
   } else {
     tabs.hidden = true; tabs.innerHTML = '';
@@ -535,6 +566,7 @@ function render() {
   const prev = state;
   if (prev && prev.key === next.key && prev.pg === next.pg) return;
   state = next;
+  trackView(next);
   clearTimeout(timer);
   if (!prev || reduce) { paint(next, true, true); return; }
   const full = prev.key !== next.key;
@@ -549,5 +581,7 @@ function render() {
 window.addEventListener('hashchange', render);
 render();
 </script>
+<script>window.goatcounter = { no_onload: true };</script>
+<script data-goatcounter="https://mouthandmedicineproject.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
