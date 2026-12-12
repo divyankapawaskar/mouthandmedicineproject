@@ -185,10 +185,11 @@ a{color:var(--link)}
 }
 @media(min-width:760px){.title{white-space:nowrap}}
 .closing{font-weight:600}
-.srch{font-size:1rem;margin:14px 0 8px;color:var(--card-heading)}
+.srch{font-size:.9rem;margin:12px 0 6px;color:var(--card-heading)}
 .srcl{margin:0 0 6px;padding-left:1.2em}
-.srcl li{margin:0 0 9px;line-height:1.5;overflow-wrap:anywhere}
-.srcnote{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.srcl li{margin:0 0 7px;line-height:1.45;font-size:.82rem;overflow-wrap:anywhere}
+.srcnote{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+@media(min-width:900px){.sheetcard{width:860px;margin-left:calc(50% - 430px);margin-right:0}}
 </style>
 </head>
 <body>
@@ -444,7 +445,7 @@ function pageHTML(key, t, pg) {
     else viewer = (g.pdf || g.audio) ? '' : '<p class="soonnote">' + t.soon + '</p>';
     const acts = (g.audio ? '<button class="act" type="button" id="listenBtn">' + t.listen + '</button>' : '') +
       (g.pdf ? '<a class="act" href="' + g.pdf + '" download target="_blank" rel="noopener">' + t.download + '</a>' : '');
-    return '<section class="card" style="--i:0"><a class="back" href="#' + key + '">' + t.back + '</a>' +
+    return '<section class="card' + (g.img ? ' sheetcard' : '') + '" style="--i:0"><a class="back" href="#' + key + '">' + t.back + '</a>' +
       '<h2>' + title + '</h2>' +
       (acts ? '<div class="actions">' + acts + '</div>' : '') +
       (g.audio ? '<audio id="player" controls preload="none" src="' + g.audio + '" hidden></audio>' : '') +
