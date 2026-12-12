@@ -419,7 +419,7 @@ function sourcesHTML(g, t) {
   const S = g.src && SOURCES[g.src];
   if (!S) return '';
   const li = function (x) { return '<li><a href="' + x.u + '" target="_blank" rel="noopener">' + x.t + '</a></li>'; };
-  return '<section class="card" style="--i:1"><h2>' + t.srcH + '</h2>' +
+  return '<section class="card' + (g.img ? ' sheetcard' : '') + '" style="--i:1"><h2>' + t.srcH + '</h2>' +
     '<h3 class="srch">' + t.srcPat + '</h3><ul class="srcl">' + S.patients.map(li).join('') + '</ul>' +
     '<h3 class="srch">' + t.srcClin + '</h3><ul class="srcl">' + S.clinicians.map(li).join('') + '</ul>' +
     '<p class="srcnote">' + t.srcNote + '</p></section>';
